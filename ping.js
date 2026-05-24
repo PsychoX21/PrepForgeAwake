@@ -11,10 +11,10 @@ const https = require('https');
 // ─── CONFIGURATION ──────────────────────────────────────────────────────────
 
 // Your deployed Render API root health URL (no trailing slash)
-const TARGET_URL = process.env.RENDER_URL || 'https://prepforge-api.onrender.com/api/health';
+const TARGET_URL = process.env.RENDER_URL;
 
 // Target Timezone (e.g., 'Asia/Kolkata', 'America/New_York', 'UTC')
-const TIMEZONE = process.env.TIMEZONE || 'Asia/Kolkata';
+const TIMEZONE = process.env.TIMEZONE;
 
 // Active hours windows (Start Hour to End Hour, 24-hour format)
 // Currently configured to meet your exact requested schedule:

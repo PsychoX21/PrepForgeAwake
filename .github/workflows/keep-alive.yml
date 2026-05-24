@@ -20,7 +20,7 @@ jobs:
 
       - name: Run Keep-Alive Script
         env:
-          # Set this as a repository secret (RENDER_URL) or replace the default fallback!
-          RENDER_URL: ${{ secrets.RENDER_URL || 'https://prepforge-api.onrender.com/api/health' }}
-          TIMEZONE: 'Asia/Kolkata' # Set your target timezone
+          # Set this as a repository secret (RENDER_URL)
+          RENDER_URL: ${{ secrets.RENDER_URL }}
+          TIMEZONE: 'Asia/Kolkata'
         run: node ping.js
