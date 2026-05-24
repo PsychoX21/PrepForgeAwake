@@ -1,0 +1,26 @@
+name: Render Keep-Alive Cron
+
+on:
+  schedule:
+    # Runs every 10 minutes, 24/7 (filtering is handled inside the Node script)
+    - cron: '*/10 * * * *'
+  workflow_dispatch: # Allows manual trigger from GitHub UI
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run Keep-Alive Script
+        env:
+          # Set this as a repository secret (RENDER_URL) or replace the default fallback!
+          RENDER_URL: ${{ secrets.RENDER_URL || 'https://prepforge-api.onrender.com/api/health' }}
+          TIMEZONE: 'Asia/Kolkata' # Set your target timezone
+        run: node ping.js
